@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A Thousand Ways to Say I Love You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene" aria-label="A 360-degree typographic lily of the valley bouquet"></canvas>
+
+  <header id="intro">
+    <h1>A Thousand Ways to Say I Love You</h1>
+    <p>Every word is a petal. Every bell holds a language.</p>
+  </header>
+
+  <p id="hint" class="is-hidden">Drag to orbit &middot; Scroll to zoom &middot; Right-drag to pan &middot; Click a word-bell</p>
+
+  <div id="panel" role="status" aria-live="polite">
+    <button id="panel-close" class="panel-close" aria-label="Close message" type="button">&times;</button>
+    <div class="panel-lang" id="panel-lang"></div>
+    <div class="panel-text" id="panel-text" dir="auto"></div>
+  </div>
+
+  <div id="status">Loading&hellip;</div>
+  <div id="error"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script>
+    (function () {
+      var errEl = function () { return document.getElementById('error'); };
+      function show(text) {
+        var el = errEl();
+        if (!el) return;
+        el.style.display = 'flex';
+        el.textContent = text;
+      }
+      window.addEventListener('error', function (e) {
+        show('Error: ' + (e.message || e.error || 'unknown') +
+          '\n\nEnsure these files exist next to index.html:\n' +
+          'style.css, typography.js, bouquet.js, script.js');
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e.reason;
+        show('Unhandled error: ' + (r && (r.stack || r.message) || r));
+      });
+      setTimeout(function () {
+        if (!document.body.classList.contains('ready')) {
+          var el = errEl();
+          if (el && el.style.display !== 'flex') {
+            show('Still not running after 3 seconds.\nCheck F12 Console for errors.\nMake sure all files are saved and hard refresh (Ctrl+Shift+R).');
+          }
+        }
+      }, 3000);
+    })();
+  </script>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
